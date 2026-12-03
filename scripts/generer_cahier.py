@@ -180,11 +180,4 @@ s += bullets([
  "<b>Paris est dernier</b> (rang 99 ou 100 dans 95 % des tirages) : APL 5,50 et 16,3 généralistes pour 10 000 habitants, contre 3,55 et 9,1 en médiane des départements. Ce rang masque les écarts internes (12e, 16e, 14e).",
  "<b>Réserves.</b> Années différentes (population 2026, APL 2024) ; un quart des lignes RPPS sans commune est exclu de la densité ; pondérations validées par l'équipe."])
 
-import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from annexe_journal import journal_flowables
-H3 = ParagraphStyle('H3J', parent=H2, fontSize=10, leading=13)
-s += [PageBreak(), p("Annexe - Journal de bord complet", H1),
-      p("Reproduction intégrale de <i>docs/journal_de_bord.md</i> (version du 3 décembre 2026) : sources, contrôles, chiffres et décisions, dans l'ordre où le projet s'est construit.")]
-s += journal_flowables(os.path.join(ROOT, "docs", "journal_de_bord.md"), B, H2, H3, T, TH, W)
-
 doc.build(s, onFirstPage=footer, onLaterPages=footer)

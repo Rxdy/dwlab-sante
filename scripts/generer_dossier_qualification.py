@@ -165,11 +165,4 @@ s += [PageBreak(), p("Annexe - Fichiers de preuve", H1),
              ["preuves/postgresql_environnement.txt", "Sortie réelle de PostgreSQL"],
              ["docs/modele_dimensionnel.md", "Modèle en étoile : schéma, grains, dimensions"]], [W*0.45, W*0.55])]
 
-import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from annexe_journal import journal_flowables
-H3 = ParagraphStyle('H3J', parent=H2, fontSize=10, leading=13)
-s += [PageBreak(), p("Annexe - Journal de bord complet", H1),
-      p("Reproduction intégrale de <i>docs/journal_de_bord.md</i> (version du 3 décembre 2026) : sources, contrôles, chiffres et décisions, dans l'ordre où le projet s'est construit.")]
-s += journal_flowables(os.path.join(ROOT, "docs", "journal_de_bord.md"), B, H2, H3, T, TH, W)
-
 doc.build(s, onFirstPage=footer, onLaterPages=footer)

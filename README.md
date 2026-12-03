@@ -44,4 +44,4 @@ Les données brutes (RPPS, APL DREES, INSEE) sont à retélécharger : les URL d
 
 ## Limites connues
 
-Talend et le codec ZSTD non testés ; licences INSEE et APL à revérifier ; pondérations et décideurs à confirmer.
+Talend (ancienne version fournie par l'enseignant) et le codec ZSTD non testés ; licences INSEE et APL à revérifier ; capture RPPS du 4 décembre à venir. Pondérations validées par l'équipe ; décideurs : exercice pédagogique, plusieurs listés, institutions non vérifiées.

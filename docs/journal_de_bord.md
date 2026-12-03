@@ -418,7 +418,7 @@ Question de l'enseignant : une part des généralistes n'a pas d'arrondissement.
 ## Décisions de l'équipe (3 déc. 2026, fin de journée)
 - **Pondérations validées** : APL 40 %, tendance APL 20 %, densité 25 %, 60 ans et plus 15 %.
 - **Décideurs** : plusieurs sont listés ; exercice pédagogique, pas un vrai appel d'offre. Les institutions exactes ne sont pas vérifiées.
-- **Format de dépôt** : un PDF. Les deux PDF reproduisent désormais ce journal en annexe pour retrouver tout le contenu.
+- **Format de dépôt** : un PDF. Le journal complet reste dans le dépôt GitHub (pas d'annexe dans les PDF).
 - **Capture du 4 décembre** : pas encore disponible (on est le 3), prévue le 4 à 17 h.
 - **Talend** : l'édition gratuite est arrêtée depuis le 31 janvier 2024 ; l'enseignant fournira une ancienne version. Repli : conversion des Parquet en CSV avec DuckDB.
 - **Carnet de bord** : rendu sur la plateforme (réponses Q1 à Q4 déjà envoyées).
