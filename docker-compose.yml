@@ -1,0 +1,21 @@
+# PostgreSQL de l'entrepôt DW Lab. Usage : cp .env.example .env (puis choisir un mot de passe), docker compose up -d
+# Le port local est 5434 : 5432 et 5433 sont pris par d'autres projets sur ce poste.
+services:
+  entrepot:
+    image: postgres:16-alpine
+    container_name: dwlab-postgres
+    environment:
+      POSTGRES_DB: dwlab
+      POSTGRES_USER: dwlab
+      POSTGRES_PASSWORD: ${DWLAB_PG_PASSWORD:?définir DWLAB_PG_PASSWORD dans .env}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - dwlab_pgdata:/var/lib/postgresql/data
+      - ./sql:/docker-entrypoint-initdb.d:ro   # scripts exécutés une seule fois, à la création de la base
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dwlab -d dwlab"]
+      interval: 5s
+      retries: 10
+volumes:
+  dwlab_pgdata:

@@ -1,0 +1,16 @@
+# Secrets
+.env
+
+# Consignes de l'enseignant (non publiques)
+consignes/
+
+# Données brutes volumineuses (re-téléchargeables, voir data/README.md)
+data/raw/
+
+# Archive RPPS : noms de professionnels de santé
+data/archive_rpps/
+data/capture.log
+
+# Python
+__pycache__/
+*.pyc

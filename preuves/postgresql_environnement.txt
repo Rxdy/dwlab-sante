@@ -1,0 +1,101 @@
+# Preuve de l'environnement PostgreSQL — 2026-12-03 14:05
+# Commandes : docker compose up -d ; docker exec dwlab-postgres psql -U dwlab -d dwlab -c '<requête>'
+
+$ docker compose ps
+NAME             IMAGE                STATUS                   PORTS
+dwlab-postgres   postgres:16-alpine   Up 9 seconds (healthy)   127.0.0.1:5434->5432/tcp
+
+$ SELECT version();
+PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+
+$ \dn  (schémas)
+      List of schemas
+  Name  |       Owner       
+--------+-------------------
+ dm     | dwlab
+ dwh    | dwlab
+ public | pg_database_owner
+ stg    | dwlab
+(4 rows)
+
+$ \dt stg.* dwh.*  (tables)
+               List of relations
+ Schema |         Name         | Type  | Owner 
+--------+----------------------+-------+-------
+ stg    | stg_apl              | table | dwlab
+ stg    | stg_insee_population | table | dwlab
+ stg    | stg_rpps_activite    | table | dwlab
+ stg    | stg_rpps_savoirfaire | table | dwlab
+(4 rows)
+
+              List of relations
+ Schema |        Name         | Type  | Owner 
+--------+---------------------+-------+-------
+ dwh    | dim_activite        | table | dwlab
+ dwh    | dim_annee           | table | dwlab
+ dwh    | dim_date            | table | dwlab
+ dwh    | dim_territoire      | table | dwlab
+ dwh    | fait_apl            | table | dwlab
+ dwh    | fait_offre_activite | table | dwlab
+ dwh    | fait_population     | table | dwlab
+(7 rows)
+
+$ \dv dm.*  (vues)
+             List of relations
+ Schema |       Name        | Type | Owner 
+--------+-------------------+------+-------
+ dm     | dm_kpi_territoire | view | dwlab
+(1 row)
+
+$ \d dwh.dim_activite  (SCD2)
+                                 Table "dwh.dim_activite"
+       Column        |     Type      | Collation | Nullable |           Default            
+---------------------+---------------+-----------+----------+------------------------------
+ activite_key        | bigint        |           | not null | generated always as identity
+ cle_activite        | text          |           | not null | 
+ identifiant_pp      | text          |           | not null | 
+ mode_exercice       | text          |           |          | 
+ secteur_activite    | text          |           |          | 
+ raison_sociale_site | text          |           |          | 
+ hash_diff           | character(64) |           | not null | 
+ date_debut          | date          |           | not null | 
+ date_fin            | date          |           |          | 
+ est_courante        | boolean       |           | not null | true
+Indexes:
+    "dim_activite_pkey" PRIMARY KEY, btree (activite_key)
+    "dim_activite_cle_activite_date_debut_key" UNIQUE CONSTRAINT, btree (cle_activite, date_debut)
+    "dim_activite_cle_activite_idx" UNIQUE, btree (cle_activite) WHERE est_courante
+Check constraints:
+    "dim_activite_check" CHECK (date_fin IS NULL OR date_fin >= date_debut)
+    "dim_activite_check1" CHECK (est_courante = (date_fin IS NULL))
+Referenced by:
+    TABLE "dwh.fait_offre_activite" CONSTRAINT "fait_offre_activite_activite_key_fkey" FOREIGN KEY (activite_key) REFERENCES dwh.dim_activite(activite_key)
+
+$ \d dwh.fait_offre_activite
+                  Table "dwh.fait_offre_activite"
+        Column         |   Type   | Collation | Nullable | Default 
+-----------------------+----------+-----------+----------+---------
+ activite_key          | bigint   |           | not null | 
+ territoire_key        | integer  |           | not null | 
+ date_capture_key      | integer  |           | not null | 
+ source_arrondissement | text     |           |          | 
+ nb_activites          | smallint |           | not null | 1
+Indexes:
+    "fait_offre_activite_pkey" PRIMARY KEY, btree (activite_key, date_capture_key)
+    "fait_offre_activite_territoire_key_date_capture_key_idx" btree (territoire_key, date_capture_key)
+Check constraints:
+    "fait_offre_activite_nb_activites_check" CHECK (nb_activites = 1)
+    "fait_offre_activite_source_arrondissement_check" CHECK (source_arrondissement = ANY (ARRAY['code_commune'::text, 'code_postal'::text, 'non_resolu'::text]))
+Foreign-key constraints:
+    "fait_offre_activite_activite_key_fkey" FOREIGN KEY (activite_key) REFERENCES dwh.dim_activite(activite_key)
+    "fait_offre_activite_date_capture_key_fkey" FOREIGN KEY (date_capture_key) REFERENCES dwh.dim_date(date_key)
+    "fait_offre_activite_territoire_key_fkey" FOREIGN KEY (territoire_key) REFERENCES dwh.dim_territoire(territoire_key)
+
+$ SELECT count(*) des tables (aucune donnée chargée)
+           t           | count 
+-----------------------+-------
+ dwh.dim_activite      |     0
+ dwh.fait_apl          |     0
+ stg.stg_rpps_activite |     0
+(3 rows)
+
